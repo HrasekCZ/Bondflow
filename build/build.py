@@ -25,7 +25,6 @@ def main() -> None:
         "--onefile",
         "--windowed",                       # no console window
         "--name", "BondFlow",
-        "--add-data", f"{ROOT / 'assets'}{os.pathsep}assets",
         "--hidden-import", "customtkinter",
         "--hidden-import", "PIL",
         "--hidden-import", "PIL._tkinter_finder",
@@ -36,6 +35,13 @@ def main() -> None:
         "--workpath", str(ROOT / "build" / "work"),
         "--specpath", str(ROOT / "build"),
     ]
+
+    assets_dir = ROOT / "assets"
+    has_assets = assets_dir.exists() and any(
+        f for f in assets_dir.iterdir() if f.name != ".gitkeep"
+    )
+    if has_assets:
+        cmd += ["--add-data", f"{assets_dir}{os.pathsep}assets"]
 
     if icon_arg:
         cmd.append(icon_arg)
